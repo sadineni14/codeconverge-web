@@ -13,6 +13,7 @@ import Leaderboard from './pages/Leaderboard';
 import Notices from './pages/Notices';
 import Courses from './pages/Courses';
 import Placements from './pages/Placements';
+import Projects from './pages/Projects';
 
 function getStoredUser() {
   try {
@@ -154,6 +155,7 @@ export default function App() {
             <Route path="/placements" element={<Placements />} />
             
             <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/projects" element={<Projects />} />
           </Routes>
         </main>
         <Footer />

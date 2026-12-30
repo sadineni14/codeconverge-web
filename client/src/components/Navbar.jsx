@@ -29,6 +29,7 @@ export default function Navbar({ user, onLogout, dark, onToggleDark }) {
               <Link to="/notices" className={linkClass('/notices')}>Notices</Link>
               <Link to="/courses" className={linkClass('/courses')}>Courses</Link>
               <Link to="/placements" className={linkClass('/placements')}>Placements</Link>
+              <Link to="/projects" className={linkClass('/projects')}>Projects</Link>
             </>
           )}
 
@@ -41,6 +42,7 @@ export default function Navbar({ user, onLogout, dark, onToggleDark }) {
               <Link to="/notices" className={linkClass('/notices')}>Notices</Link>
               <Link to="/courses" className={linkClass('/courses')}>Courses</Link>
               <Link to="/placements" className={linkClass('/placements')}>Placements</Link>
+              <Link to="/projects" className={linkClass('/projects')}>Projects</Link>
             </>
           )}
 
