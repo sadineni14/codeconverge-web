@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Code2, ExternalLink, FolderGit2, Github, Search, Sparkles } from 'lucide-react';
+import { Code2, ExternalLink, FolderGit2, GitBranch, Search, Sparkles } from 'lucide-react';
 
 const INITIAL_PROJECTS = [
   {
@@ -164,7 +164,7 @@ export default function Projects() {
                   rel="noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 text-sm py-2 transition"
                 >
-                  <Github className="w-4 h-4" />
+                  <GitBranch className="w-4 h-4" />
                   Code
                 </a>
                 <a
