@@ -1,42 +1,84 @@
-import { useMemo, useState } from 'react';
-import { Award, Briefcase, MessageSquareQuote, Search, Sparkles, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Award,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  MessageSquareQuote,
+  Search,
+  Sparkles,
+} from 'lucide-react';
 
 const PLACED_STUDENTS = [
   {
     id: 1,
-    name: 'Ananya Reddy',
-    batch: '2026',
+    name: 'Student 1 (TCS)',
+    batch: '2027',
     branch: 'CSBS',
-    company: 'TCS Digital',
-    role: 'System Engineer',
-    package: '7.0 LPA',
-    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=Ananya+Reddy&backgroundColor=4f46e5',
+    company: 'TCS',
+    role: 'Placed Student',
+    package: 'TBD',
+    accent: 'from-indigo-600/30 via-slate-900 to-slate-900',
+    badge: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=TCS+1&backgroundColor=4f46e5',
     message:
-      'Stay consistent with 2 LeetCode problems a day. For TCS Digital, focus strongly on arrays, strings, SQL joins, and explain your thought process clearly during the interview.',
+      'Focus on NQT aptitude, core coding fundamentals, and explaining your logic clearly during the interview.',
   },
   {
     id: 2,
-    name: 'Karthik Varma',
-    batch: '2026',
+    name: 'Student 2 (CTS)',
+    batch: '2027',
     branch: 'CSBS',
-    company: 'Cognizant GenC Next',
-    role: 'Software Engineer',
-    package: '6.75 LPA',
-    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=Karthik+Varma&backgroundColor=059669',
+    company: 'CTS',
+    role: 'Placed Student',
+    package: 'TBD',
+    accent: 'from-emerald-600/30 via-slate-900 to-slate-900',
+    badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=CTS+2&backgroundColor=059669',
     message:
-      'Don’t skip OOPs, DBMS, and basic project architecture. Being able to walk through your own project end-to-end made the biggest difference in my technical round.',
+      'Revise OOPs, DBMS, and be ready to walk through your projects end-to-end in the technical round.',
   },
   {
     id: 3,
-    name: 'Sneha Nair',
-    batch: '2026',
+    name: 'Student 3 (uLearn)',
+    batch: '2027',
     branch: 'CSBS',
-    company: 'BNP Paribas India',
-    role: 'Software Engineer Intern',
-    package: '30,000 / mo',
-    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=Sneha+Nair&backgroundColor=7c3aed',
+    company: 'uLearn',
+    role: 'Placed Student',
+    package: 'TBD',
+    accent: 'from-violet-600/30 via-slate-900 to-slate-900',
+    badge: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=uLearn+3&backgroundColor=7c3aed',
     message:
-      'Revise sliding window, binary search, and hash maps thoroughly. Practice mock interviews with friends so you stay calm when thinking out loud.',
+      'Stay consistent with daily practice and communication skills—confidence matters a lot in interviews.',
+  },
+  {
+    id: 4,
+    name: 'Student 4 (uLearn)',
+    batch: '2027',
+    branch: 'CSBS',
+    company: 'uLearn',
+    role: 'Placed Student',
+    package: 'TBD',
+    accent: 'from-sky-600/30 via-slate-900 to-slate-900',
+    badge: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=uLearn+4&backgroundColor=0284c7',
+    message:
+      'Keep your basics strong and practice solving problems under time pressure before the assessment.',
+  },
+  {
+    id: 5,
+    name: 'Student 5 (uLearn)',
+    batch: '2027',
+    branch: 'CSBS',
+    company: 'uLearn',
+    role: 'Placed Student',
+    package: 'TBD',
+    accent: 'from-amber-600/30 via-slate-900 to-slate-900',
+    badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+    photo: 'https://api.dicebear.com/9.x/initials/svg?seed=uLearn+5&backgroundColor=d97706',
+    message:
+      'Prepare a clear introduction and review the fundamentals of every skill you list on your resume.',
   },
 ];
 
@@ -87,22 +129,29 @@ const STATUS_STYLES = {
 
 export default function Placements() {
   const [activeTab, setActiveTab] = useState('students');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
-  const [selectedStudent, setSelectedStudent] = useState(null);
 
-  const filteredStudents = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return PLACED_STUDENTS.filter(
-      (s) =>
-        !q ||
-        s.name.toLowerCase().includes(q) ||
-        s.company.toLowerCase().includes(q) ||
-        s.role.toLowerCase().includes(q) ||
-        s.message.toLowerCase().includes(q)
-    );
-  }, [search]);
+  useEffect(() => {
+    if (activeTab !== 'students' || paused) return undefined;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % PLACED_STUDENTS.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [activeTab, paused]);
+
+  const currentStudent = PLACED_STUDENTS[currentIndex];
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + PLACED_STUDENTS.length) % PLACED_STUDENTS.length);
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % PLACED_STUDENTS.length);
+  };
 
   const filteredDrives = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -129,7 +178,7 @@ export default function Placements() {
             </div>
             <h1 className="text-3xl font-bold tracking-tight">Placements</h1>
             <p className="text-slate-400 mt-1">
-              Celebrate placed students, read their prep advice, and track upcoming campus drives.
+              1 TCS • 1 CTS • 3 uLearn — meet our placed students and read their advice.
             </p>
           </div>
 
@@ -161,24 +210,152 @@ export default function Placements() {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className={`relative ${activeTab === 'students' ? 'md:col-span-3' : ''}`}>
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                activeTab === 'students'
-                  ? 'Search placed student, company, or advice...'
-                  : 'Search company, role, or criteria...'
-              }
-              className="w-full rounded-lg bg-slate-900 border border-slate-800 pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 transition"
-            />
-          </div>
+        {activeTab === 'students' && (
+          <div
+            className="space-y-5"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            {/* Side-by-side animated spotlight */}
+            <div
+              key={currentStudent.id}
+              className={`relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${currentStudent.accent} shadow-2xl transition-all duration-500`}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                {/* Big Photo Side */}
+                <div className="md:col-span-5 relative min-h-[300px] md:min-h-[420px] bg-slate-900/60 overflow-hidden group">
+                  <img
+                    src={currentStudent.photo}
+                    alt={currentStudent.name}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-slate-950/40" />
+                  <span
+                    className={`absolute top-4 left-4 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border backdrop-blur-md ${currentStudent.badge}`}
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    Placed at {currentStudent.company}
+                  </span>
+                </div>
 
-          {activeTab === 'drives' && (
-            <>
+                {/* Details + Message Side */}
+                <div className="md:col-span-7 p-6 md:p-10 flex flex-col justify-between gap-6">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-slate-400">
+                          Spotlight {currentIndex + 1} of {PLACED_STUDENTS.length}
+                        </p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mt-1">
+                          {currentStudent.name}
+                        </h2>
+                        <p className="text-sm text-indigo-300 mt-1">
+                          {currentStudent.branch} • {currentStudent.batch} Batch
+                        </p>
+                      </div>
+                      <span className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        {currentStudent.package}
+                      </span>
+                    </div>
+
+                    <div className="rounded-2xl bg-slate-950/60 border border-slate-800/80 p-5 space-y-2.5 backdrop-blur-sm">
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-400">
+                        <MessageSquareQuote className="w-4 h-4" />
+                        Message to Juniors
+                      </div>
+                      <p className="text-base md:text-lg text-slate-200 leading-relaxed">
+                        “{currentStudent.message}”
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Controls */}
+                  <div className="flex items-center justify-between gap-4 pt-2">
+                    <div className="flex items-center gap-2">
+                      {PLACED_STUDENTS.map((s, idx) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setCurrentIndex(idx)}
+                          aria-label={`View ${s.name}`}
+                          className={`h-2 rounded-full transition-all duration-300 ${
+                            idx === currentIndex
+                              ? 'w-8 bg-indigo-500'
+                              : 'w-2 bg-slate-700 hover:bg-slate-500'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Previous student"
+                        className="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-indigo-500 transition"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Next student"
+                        className="p-2.5 rounded-xl bg-indigo-600 border border-indigo-500 text-white hover:bg-indigo-500 transition"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Thumbnail Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              {PLACED_STUDENTS.map((student, idx) => {
+                const isActive = idx === currentIndex;
+                return (
+                  <button
+                    key={student.id}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`flex items-center gap-3 p-3 rounded-2xl border text-left transition-all duration-300 ${
+                      isActive
+                        ? 'bg-indigo-600/20 border-indigo-500 shadow-lg shadow-indigo-500/15 -translate-y-1'
+                        : 'bg-slate-900 border-slate-800 hover:border-slate-700 hover:-translate-y-0.5'
+                    }`}
+                  >
+                    <img
+                      src={student.photo}
+                      alt={student.name}
+                      className={`w-11 h-11 rounded-full object-cover transition-transform duration-300 ${
+                        isActive ? 'ring-2 ring-indigo-400 scale-105' : 'opacity-80'
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-white truncate">{student.company}</p>
+                      <p className="text-xs text-slate-400 truncate">{student.name}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'drives' && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search company, role, or criteria..."
+                  className="w-full rounded-lg bg-slate-900 border border-slate-800 pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 transition"
+                />
+              </div>
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
@@ -198,179 +375,66 @@ export default function Placements() {
                 <option value="Upcoming">Upcoming</option>
                 <option value="Closed">Closed</option>
               </select>
-            </>
-          )}
-        </div>
+            </div>
 
-        {activeTab === 'students' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredStudents.map((student) => (
-              <article
-                key={student.id}
-                onClick={() => setSelectedStudent(student)}
-                className="group cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/10"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3.5">
-                    <div className="relative">
-                      <img
-                        src={student.photo}
-                        alt={student.name}
-                        className="w-14 h-14 rounded-full object-cover ring-2 ring-indigo-500/40 group-hover:ring-indigo-400 transition-all duration-300 group-hover:scale-105"
-                      />
-                      <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow">
-                        <Award className="w-3 h-3" />
-                      </span>
-                    </div>
-                    <div className="min-w-0">
-                      <h2 className="text-lg font-semibold text-white truncate group-hover:text-indigo-300 transition">
-                        {student.name}
-                      </h2>
-                      <p className="text-xs text-slate-400">
-                        {student.branch} • {student.batch} Batch
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3 flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-indigo-400">{student.company}</p>
-                      <p className="text-xs text-slate-400">{student.role}</p>
-                    </div>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
-                      {student.package}
-                    </span>
-                  </div>
-
-                  <div className="relative pl-4 border-l-2 border-indigo-500/50">
-                    <MessageSquareQuote className="w-4 h-4 text-indigo-400/70 mb-1" />
-                    <p className="text-sm text-slate-300 line-clamp-3 leading-relaxed">
-                      “{student.message}”
-                    </p>
-                  </div>
-                </div>
-
-                <div className="text-xs font-medium text-indigo-400 group-hover:translate-x-1 transition-transform">
-                  Read full message →
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {activeTab === 'drives' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredDrives.map((drive) => (
-              <div
-                key={drive.id}
-                className="rounded-xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-slate-700"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h2 className="text-lg font-semibold text-white">{drive.company}</h2>
-                      <p className="text-sm text-indigo-400">{drive.role}</p>
-                    </div>
-                    <span
-                      className={`text-xs px-2.5 py-1 rounded-full border font-medium ${STATUS_STYLES[drive.status]}`}
-                    >
-                      {drive.status}
-                    </span>
-                  </div>
-
-                  <div className="text-sm text-slate-300 space-y-1">
-                    <p><span className="text-slate-500">Package:</span> {drive.ctc}</p>
-                    <p><span className="text-slate-500">Type:</span> {drive.type} ({drive.batch} batch)</p>
-                    <p><span className="text-slate-500">Eligibility:</span> {drive.eligibility}</p>
-                    <p><span className="text-slate-500">Deadline:</span> {drive.deadline}</p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {drive.stages.map((stage) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredDrives.map((drive) => (
+                <div
+                  key={drive.id}
+                  className="rounded-xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-slate-700"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h2 className="text-lg font-semibold text-white">{drive.company}</h2>
+                        <p className="text-sm text-indigo-400">{drive.role}</p>
+                      </div>
                       <span
-                        key={stage}
-                        className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300"
+                        className={`text-xs px-2.5 py-1 rounded-full border font-medium ${STATUS_STYLES[drive.status]}`}
                       >
-                        {stage}
+                        {drive.status}
                       </span>
-                    ))}
+                    </div>
+
+                    <div className="text-sm text-slate-300 space-y-1">
+                      <p><span className="text-slate-500">Package:</span> {drive.ctc}</p>
+                      <p><span className="text-slate-500">Type:</span> {drive.type} ({drive.batch} batch)</p>
+                      <p><span className="text-slate-500">Eligibility:</span> {drive.eligibility}</p>
+                      <p><span className="text-slate-500">Deadline:</span> {drive.deadline}</p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {drive.stages.map((stage) => (
+                        <span
+                          key={stage}
+                          className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300"
+                        >
+                          {stage}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 pt-2">
+                    <button
+                      type="button"
+                      className="flex-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-2 transition"
+                    >
+                      View Details
+                    </button>
+                    <button
+                      type="button"
+                      className="rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 text-sm px-3 py-2 transition"
+                    >
+                      Prep
+                    </button>
                   </div>
                 </div>
-
-                <div className="flex gap-2 pt-2">
-                  <button
-                    type="button"
-                    className="flex-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-2 transition"
-                  >
-                    View Details
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 text-sm px-3 py-2 transition"
-                  >
-                    Prep
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {((activeTab === 'students' && filteredStudents.length === 0) ||
-          (activeTab === 'drives' && filteredDrives.length === 0)) && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-10 text-center text-slate-400">
-            No matching records found. Try clearing your search.
+              ))}
+            </div>
           </div>
         )}
       </div>
-
-      {selectedStudent && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setSelectedStudent(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-5 shadow-2xl transition-all duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <img
-                  src={selectedStudent.photo}
-                  alt={selectedStudent.name}
-                  className="w-16 h-16 rounded-full object-cover ring-2 ring-indigo-500"
-                />
-                <div>
-                  <h3 className="text-xl font-bold text-white">{selectedStudent.name}</h3>
-                  <p className="text-sm text-indigo-400">
-                    {selectedStudent.company} • {selectedStudent.role}
-                  </p>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    {selectedStudent.branch} ({selectedStudent.batch} Batch) • {selectedStudent.package}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedStudent(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-indigo-400">
-                <MessageSquareQuote className="w-4 h-4" />
-                Message to Juniors
-              </div>
-              <p className="text-slate-200 leading-relaxed text-sm">
-                “{selectedStudent.message}”
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
