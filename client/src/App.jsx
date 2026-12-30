@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -12,6 +12,7 @@ import Problems from './pages/Problems';
 import Leaderboard from './pages/Leaderboard';
 import Notices from './pages/Notices';
 import Courses from './pages/Courses';
+import Placements from './pages/Placements';
 
 function getStoredUser() {
   try {
@@ -150,6 +151,8 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/placements" element={<Placements />} />
+            
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
