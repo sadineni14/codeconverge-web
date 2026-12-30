@@ -17,21 +17,12 @@ import Projects from './pages/Projects';
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem('theme');
-    return saved === 'dark';
-  });
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (dark) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [dark]);
+    // Enforce unified light editorial theme across the full project
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+  }, []);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -58,7 +49,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center text-slate-600 dark:text-slate-300 text-sm">
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center text-stone-600 text-sm">
         Loading CodeConverge...
       </div>
     );
@@ -66,13 +57,8 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        <Navbar
-          user={user}
-          onLogout={handleLogout}
-          dark={dark}
-          onToggleDark={() => setDark((prev) => !prev)}
-        />
+      <div className="min-h-screen bg-[#FAF7F2] text-stone-900">
+        <Navbar user={user} onLogout={handleLogout} />
 
         <Routes>
           {/* Public Department Pages */}
@@ -83,19 +69,19 @@ export default function App() {
           <Route path="/courses" element={<Courses user={user} />} />
           <Route
             path="/auth"
-            element={user ? <Navigate to={isAdmin ? '/admin' : '/dashboard'} replace /> : <Auth setUser={setUser} />}
+            element={
+              user ? (
+                <Navigate to={isAdmin ? '/admin' : '/dashboard'} replace />
+              ) : (
+                <Auth setUser={setUser} />
+              )
+            }
           />
 
           {/* Coding Routes (Sign In Required) */}
           <Route
             path="/dashboard"
-            element={
-              user ? (
-                <Dashboard user={user} setUser={setUser} />
-              ) : (
-                <Navigate to="/auth" replace />
-              )
-            }
+            element={user ? <Dashboard user={user} setUser={setUser} /> : <Navigate to="/auth" replace />}
           />
           <Route
             path="/admin"
